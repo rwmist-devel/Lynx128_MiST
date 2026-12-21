@@ -1,0 +1,9 @@
+[submodule "lynx128"]
+	path = lynx128
+	url = https://github.com/Kyp069/lynx128.git
+[submodule "T80"]
+	path = T80
+	url = https://github.com/teiram/T80.git
+[submodule "mist-modules"]
+	path = mist-modules
+	url = https://github.com/teiram/mist-modules.git

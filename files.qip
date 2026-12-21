@@ -1,0 +1,17 @@
+# Files common to every board. The paths go through qip_path so they work from the
+# project of each board (boards/<board>/). The PLL, the .sdc and the board macros are in
+# each .qsf. The original core is the submodule lynx128 (Kyp069/lynx128).
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) lynx128/cpu.v]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) lynx128/tzx.v]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) lynx128/ps2k.v]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) lynx128/video.v]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) lynx128/matrix.v]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) lynx128/UM6845R.v]
+set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) lynx128/tzxplayer.vhd]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) lynx128/wd1793.sv]
+set_global_assignment -name QIP_FILE [file join $::quartus(qip_path) mist-modules/mist.qip]
+set_global_assignment -name QIP_FILE [file join $::quartus(qip_path) T80/T80.qip]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) rtl/lynx.v]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/lynx_ram.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/lynx128_mist_top.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/hdmi_sidi128.sv]
