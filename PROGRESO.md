@@ -26,3 +26,15 @@ mist-modules@d239442.
 
 ## Pendiente
 - Pruebas en placa (SDRAM a 96 MHz, disco, cinta, HDMI).
+
+## 31/12/2026: refresco de la SDRAM
+- Refresco de la SDRAM: 72 turnos en vez de 120 (rtl/lynx_ram.sv). Era el de la Calypso (4096 filas) y los
+  chips de estas placas tienen 8192.
+- Simulado: un refresco como mucho cada 6,33 us (antes 10,33, con un límite de 7,81). CPU, vídeo e imagen siguen iguales al original.
+- Compilación (31/12, Quartus 17.0.2; MiST con 13.1.4):
+
+| | MiST | SiDi | SiDi128 |
+|---|---|---|---|
+| Elementos lógicos | 10.553 (43 %) | 10.180 (46 %) | 11.262 (9 %) |
+| Bloques de memoria M9K | 10 de 66 | 11 de 66 | 16 de 432 |
+| Peor setup / hold | 0,76 / 0,11 ns | 0,78 / 0,14 ns | 0,93 / 0,14 ns |

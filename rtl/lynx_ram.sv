@@ -67,7 +67,7 @@ module lynx_ram (
     localparam [3:0] CMD_MODE = 4'b0000;
 
     localparam [11:0] INIT_SLOTS = 12'd2500;    // 208 us
-    localparam [7:0] REFRESH_SLOTS = 8'd120;    // 10 us of 15.6
+    localparam [7:0] REFRESH_SLOTS = 8'd72;     // 6 us of 7.8 (8192 rows in 64 ms)
 
     reg [3:0] cmd = CMD_NOP;
     assign {SDRAM_nCS, SDRAM_nRAS, SDRAM_nCAS, SDRAM_nWE} = cmd;

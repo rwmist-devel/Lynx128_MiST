@@ -35,8 +35,9 @@ Compiles and meets timing on the three boards (MiST with Quartus 13.1, the other
 
 | | MiST | SiDi | SiDi128 |
 |---|---|---|---|
-| Logic elements | 10,600 (43 %) | 10,159 (46 %) | 11,281 (9 %) |
-| Worst setup / hold | 0.95 / 0.11 ns | 0.77 / 0.14 ns | 0.96 / 0.13 ns |
+| Logic elements | 10,553 (43 %) | 10,180 (46 %) | 11,262 (9 %) |
+| M9K memory blocks | 10 of 66 | 11 of 66 | 16 of 432 |
+| Worst setup / hold | 0.76 / 0.11 ns | 0.78 / 0.14 ns | 0.93 / 0.14 ns |
 
 In simulation (`sim/run.sh`, with the ROM) the core with the SDRAM gives the same CPU
 accesses and the same picture as the original, for a delay of the chip clock from 0 to 5 ns.
