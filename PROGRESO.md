@@ -38,3 +38,23 @@ mist-modules@d239442.
 | Elementos lógicos | 10.553 (43 %) | 10.180 (46 %) | 11.262 (9 %) |
 | Bloques de memoria M9K | 10 de 66 | 11 de 66 | 16 de 432 |
 | Peor setup / hold | 0,76 / 0,11 ns | 0,78 / 0,14 ns | 0,93 / 0,14 ns |
+
+## 1/1/2027: cambio de disco durante una escritura
+- `rtl/user_io_sd.v`: el user_io de mist-modules con la lectura y la escritura de cada unidad guardadas. Una escritura en
+  una unidad sin imagen, o pedida antes de montar la imagen que hay ahora, no sale hacia la tarjeta: se cambia por una
+  lectura, que el firmware sí contesta, para que el controlador no se quede esperando.
+- `rtl/sd_guard.sv`: reparte la tarjeta entre los controladores, con el número de bloque y la unidad guardados hasta que acaba el
+  bloque. Lo que un controlador tenía a medias cuando cambió su imagen se contesta sin llegar a la tarjeta.
+  El disco y la cinta no tenían ningún reparto.
+- `rtl/wd1793.sv` (copia de lynx128/wd1793.sv): una orden de datos acaba con error si cambia el disco. Antes, tras un cambio en mitad de una orden, la
+  unidad se podía quedar dando errores hasta el reset. El tamaño del disco se guarda al montarlo.
+- Simulado con sim/sd/run.sh (el controlador y user_io_sd con un firmware inventado, cambios de disco y resets al azar):
+  bloques escritos en el disco que no era, 25 en 2 pasadas con el core anterior; ninguno en 5 pasadas con este, y sin bloqueos.
+- Sin probar en placa.
+- Compilación (1/1/2027, Quartus 17.0.2; MiST con 13.1.4):
+
+| | MiST | SiDi | SiDi128 |
+|---|---|---|---|
+| Elementos lógicos | 10.733 (44 %) | 10.335 (46 %) | 11.405 (10 %) |
+| Bloques de memoria M9K | 10 de 66 | 11 de 66 | 16 de 432 |
+| Peor setup / hold | 0,71 / 0,09 ns | 0,92 / 0,14 ns | 0,85 / 0,14 ns |

@@ -36,9 +36,9 @@ Compila y cumple tiempos en las tres placas (MiST con Quartus 13.1, las demás c
 
 | | MiST | SiDi | SiDi128 |
 |---|---|---|---|
-| Elementos lógicos | 10.553 (43 %) | 10.180 (46 %) | 11.262 (9 %) |
+| Elementos lógicos | 10.733 (44 %) | 10.335 (46 %) | 11.405 (10 %) |
 | Bloques de memoria M9K | 10 de 66 | 11 de 66 | 16 de 432 |
-| Peor setup / hold | 0,76 / 0,11 ns | 0,78 / 0,14 ns | 0,93 / 0,14 ns |
+| Peor setup / hold | 0,71 / 0,09 ns | 0,92 / 0,14 ns | 0,85 / 0,14 ns |
 
 En simulación (`sim/run.sh`, con la ROM) el core con la SDRAM hace los mismos accesos de CPU
 y da la misma imagen que el original, con un retardo del reloj del chip de 0 a 5 ns. Aún sin
@@ -117,6 +117,10 @@ El LED se enciende mientras se carga la ROM, se usa la tarjeta SD o suena la cin
   reloj del chip).
 - Sin la entrada de audio para la cinta: estas placas no la tienen, la cinta viene del
   fichero.
+- Escritura segura en la SD (`rtl/user_io_sd.v`, `rtl/sd_guard.sv`): ninguna escritura va a una unidad sin imagen, y si cambias el disco
+  mientras se está grabando, el resto no va al nuevo. La orden termina con error, pero el
+  programa puede seguir con otras: mejor no cambiar el disco mientras trabaja.
+  Además, el disco y la cinta se turnan para usar la tarjeta: una escritura ya no puede llevarse el bloque de la cinta.
 
 ## Compilar
 

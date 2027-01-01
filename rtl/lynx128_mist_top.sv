@@ -228,6 +228,12 @@ wire [7:0] ioctl_dout;
 wire [1:0] sd_rd;
 wire [1:0] sd_wr;
 wire [1:0] sd_ack;
+wire [31:0] io_lba;
+wire [1:0] io_rd;
+wire [1:0] io_wr;
+wire [7:0] io_din;
+wire io_ack;
+wire io_strobe;
 wire [31:0] disk_lba;
 wire [31:0] tape_lba;
 wire [8:0] sd_buff_addr;
@@ -248,7 +254,7 @@ wire i2c_ack;
 wire i2c_end;
 `endif
 
-user_io #(
+user_io_sd #(
     .STRLEN($size(CONF_STR)>>3),
     .SD_IMAGES(2),
     .FEATURES(32'h0 | (BIG_OSD << 13) | (HDMI << 14)))
@@ -282,14 +288,14 @@ user_io(
 
     .sd_sdhc(1'b1),
     .sd_conf(1'b0),
-    .sd_lba(sd_rd[1] ? tape_lba : disk_lba),
-    .sd_rd(sd_rd),
-    .sd_wr(sd_wr),
-    .sd_ack_x(sd_ack),
+    .sd_lba(io_lba),
+    .sd_rd(io_rd),
+    .sd_wr(io_wr),
+    .sd_ack(io_ack),
     .sd_buff_addr(sd_buff_addr),
     .sd_dout(sd_buff_dout),
-    .sd_din(sd_buff_din),
-    .sd_dout_strobe(sd_buff_wr),
+    .sd_din(io_din),
+    .sd_dout_strobe(io_strobe),
 
     .img_mounted(img_mounted),
     .img_size(img_size),
@@ -445,6 +451,28 @@ tzx(
 );
 
 assign sd_wr[1] = 1'b0;
+
+// the disk and the tape share the SD card
+sd_guard #(
+    .N(2))
+sd_guard(
+    .clk(clk_sys),
+    .mounted(img_mounted),
+    .working(2'b00),
+    .lba({tape_lba, disk_lba}),
+    .rd(sd_rd),
+    .wr(sd_wr),
+    .din({8'd0, sd_buff_din}),
+    .ack(sd_ack),
+    .serving(),
+    .strobe(sd_buff_wr),
+    .sd_lba(io_lba),
+    .sd_rd(io_rd),
+    .sd_wr(io_wr),
+    .sd_din(io_din),
+    .sd_ack(io_ack),
+    .sd_strobe(io_strobe)
+);
 
 reg [1:0] tape_in_s;
 always @(posedge clk_sys) tape_in_s <= {tape_in_s[0], ~TAPE_SOUND};

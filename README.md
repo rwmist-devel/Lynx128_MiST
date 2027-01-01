@@ -35,9 +35,9 @@ Compiles and meets timing on the three boards (MiST with Quartus 13.1, the other
 
 | | MiST | SiDi | SiDi128 |
 |---|---|---|---|
-| Logic elements | 10,553 (43 %) | 10,180 (46 %) | 11,262 (9 %) |
+| Logic elements | 10,733 (44 %) | 10,335 (46 %) | 11,405 (10 %) |
 | M9K memory blocks | 10 of 66 | 11 of 66 | 16 of 432 |
-| Worst setup / hold | 0.76 / 0.11 ns | 0.78 / 0.14 ns | 0.93 / 0.14 ns |
+| Worst setup / hold | 0.71 / 0.09 ns | 0.92 / 0.14 ns | 0.85 / 0.14 ns |
 
 In simulation (`sim/run.sh`, with the ROM) the core with the SDRAM gives the same CPU
 accesses and the same picture as the original, for a delay of the chip clock from 0 to 5 ns.
@@ -115,6 +115,10 @@ The LED lights while the ROM loads, the SD card is in use or the tape plays.
   model against the original with a memory for each bank (`DCK` is the delay of the chip
   clock).
 - Without the audio input for the tape: these boards have none, the tape comes from the file.
+- Safe writes to the SD card (`rtl/user_io_sd.v`, `rtl/sd_guard.sv`): no write goes to a drive without an image, and if you change the disk
+  while something is being written, the rest does not go to the new one. The order ends with an error, but the
+  program can go on with others: better not to change the disk while it works.
+  The disk and the tape also take turns for the card, so a write no longer can take the block of the tape.
 
 ## Building
 
